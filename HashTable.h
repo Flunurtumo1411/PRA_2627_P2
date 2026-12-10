@@ -15,7 +15,7 @@ class HashTable: public Dict<V> {
         int n;
 	int max;
 	ListLinked<TableEntry<V>>*table;
-	int h(std::string key) const{
+	int h(std::string key){
 		int sum = 0;
 		for (size_t i = 0; i < key.length(); i++){
 			sum += static_cast<unsigned char>(key[i]);
@@ -26,7 +26,7 @@ class HashTable: public Dict<V> {
     public:
     HashTable(int size) {
         if (size <= 0) {
-            throw std::invalid_argument("HashTable size must be greater than 0.");
+            throw std::invalid_argument("HashTable debe ser mayor que 0.");
         }
         table = new ListLinked<TableEntry<V>>[size];
         n = 0;
@@ -37,11 +37,11 @@ class HashTable: public Dict<V> {
         delete[] table;
     }
 
-    int capacity() const {
+    int capacity() {
         return max;
     }
 
-    V operator[](std::string key) const {
+    V operator[](std::string key) {
         int pos = h(key);
         TableEntry<V> target(key);
         int idx = table[pos].search(target);
@@ -71,7 +71,7 @@ class HashTable: public Dict<V> {
         ++n;
     }
 
-    V search(std::string key) const override {
+    V search(std::string key) override {
         return (*this)[key];
     }
 
@@ -88,7 +88,7 @@ class HashTable: public Dict<V> {
         return removed_value;
     }
 
-    int entries() const override {
+    int entries() override {
         return n;
     }  
       
